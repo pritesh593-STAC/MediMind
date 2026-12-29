@@ -1,0 +1,116 @@
+export const projectChecklistLabels = {
+  features: 'Features checklist',
+  implementation: 'Implementation checklist',
+  testing: 'Testing checklist',
+  deployment: 'Deployment checklist',
+};
+
+const sharedImplementation = [
+  'Define a modular application architecture',
+  'Keep secrets on the server',
+  'Add validation and error handling',
+  'Document setup and usage',
+];
+
+const sharedTesting = [
+  'Test critical logic and validation',
+  'Test the main workflow end to end',
+  'Verify permissions and failure paths',
+];
+
+const sharedDeployment = [
+  'Configure environment variables and secrets',
+  'Build and deploy the application',
+  'Monitor logs and errors',
+];
+
+export const projects = [
+  {
+    id: 'ai-powered-coding-assistant',
+    title: 'AI-powered coding assistant',
+    description: 'A full-stack chat assistant that answers coding questions, explains code, and uses approved tools to help with a repository.',
+    learningObjectives: ['Build a streaming LLM chat interface', 'Integrate server-side tool calling', 'Manage conversation context and errors'],
+    architecture: 'React chat UI, Node.js and Express API, a server-side LLM client, persisted conversation history, and a permission-checked tool layer.',
+    features: ['Send messages and receive streamed responses', 'Maintain conversation history', 'Execute approved coding tools', 'Handle API errors and rate limits'],
+    implementation: sharedImplementation,
+    testing: sharedTesting,
+    deployment: sharedDeployment,
+  },
+  {
+    id: 'custom-mcp-server',
+    title: 'Custom MCP server',
+    description: 'An MCP server that exposes safe development tools, resources, and prompts to an AI coding agent.',
+    learningObjectives: ['Understand the Model Context Protocol', 'Expose tools through JSON-RPC', 'Apply authentication and permission boundaries'],
+    architecture: 'A local MCP server with a tool registry, JSON-RPC transport, validation, permission checks, and structured logging.',
+    features: ['Expose tools, resources, and prompts', 'Discover and execute tools over JSON-RPC', 'Validate arguments before execution', 'Restrict sensitive operations by permission'],
+    implementation: ['Create a typed tool registry', 'Implement stdio or HTTP transport', 'Add structured logs and audit events', 'Document configuration for a coding agent'],
+    testing: ['Test tool discovery and schemas', 'Test invalid arguments and denied permissions', 'Verify agent-to-server integration'],
+    deployment: ['Package the server with its dependencies', 'Document local and remote configuration', 'Review authentication and audit logs'],
+  },
+  {
+    id: 'autonomous-feature-agent',
+    title: 'Autonomous feature development agent',
+    description: 'An agent that explores a repository, plans a small feature, edits files, runs tests, and reports exactly what changed.',
+    learningObjectives: ['Design an observe-think-act-verify loop', 'Use checkpoints and human approval', 'Build reliable agent stopping conditions'],
+    architecture: 'A planner and implementer loop with repository tools, checkpoints, test execution, verification, and a final change summary.',
+    features: ['Explore repository structure and relevant files', 'Create a plan before editing', 'Implement and test the requested feature', 'Report changed files and verification results'],
+    implementation: ['Define explicit agent permissions', 'Add checkpoints before destructive actions', 'Implement retry and error recovery', 'Require verification before completion'],
+    testing: ['Test planning and execution on a sample repo', 'Test failed tests and recovery behavior', 'Verify the agent stops at defined conditions'],
+    deployment: ['Document supported repositories and tools', 'Add usage limits and approval controls', 'Monitor agent runs and failures'],
+  },
+  {
+    id: 'ai-code-review-system',
+    title: 'AI code review system',
+    description: 'A review assistant that analyzes code changes, identifies risks, suggests improvements, and produces a structured report.',
+    learningObjectives: ['Build structured reviewer output', 'Evaluate review precision and recall', 'Separate AI suggestions from required fixes'],
+    architecture: 'A diff ingestion service, LLM reviewer with retrieval context, structured finding schema, and a web report for maintainers.',
+    features: ['Analyze selected files or pull request diffs', 'Return findings with severity and location', 'Suggest focused code improvements', 'Export a structured review report'],
+    implementation: ['Define a consistent finding schema', 'Include only relevant repository context', 'Add deduplication and ranking', 'Document review limitations'],
+    testing: ['Test known vulnerable and clean examples', 'Evaluate false positives and missed issues', 'Verify report formatting and exports'],
+    deployment: ['Add authenticated review access', 'Configure provider quotas and retries', 'Monitor review quality and errors'],
+  },
+  {
+    id: 'ai-testing-agent',
+    title: 'AI testing agent',
+    description: 'An agent that generates tests, runs a test suite, diagnoses failures, and improves tests without hiding real defects.',
+    learningObjectives: ['Generate meaningful unit and integration tests', 'Verify AI-generated tests', 'Use coverage and failure feedback loops'],
+    architecture: 'A test generator, test runner adapter, failure analyzer, and coverage reporter connected through a controlled agent loop.',
+    features: ['Generate tests for selected modules', 'Run unit, integration, and end-to-end suites', 'Diagnose failing tests', 'Report coverage and remaining risks'],
+    implementation: ['Map source files to test files', 'Preserve tests that expose real defects', 'Add deterministic test commands', 'Store test run summaries'],
+    testing: ['Verify generated tests fail on broken code', 'Test flaky and failing suite behavior', 'Validate coverage reports'],
+    deployment: ['Add the agent to a CI workflow', 'Restrict write and publish permissions', 'Monitor test run reliability'],
+  },
+  {
+    id: 'multi-agent-development-workflow',
+    title: 'Multi-agent development workflow',
+    description: 'A coordinated planner, implementer, tester, and reviewer workflow for completing a small software feature.',
+    learningObjectives: ['Design multi-agent responsibilities', 'Manage handoffs and shared context', 'Coordinate verification and conflict resolution'],
+    architecture: 'Specialized agents connected by an orchestrator with typed handoffs, shared task state, checkpoints, and a final integration review.',
+    features: ['Delegate planning, implementation, testing, and review', 'Pass structured context between agents', 'Resolve conflicting recommendations', 'Produce one verified final change set'],
+    implementation: ['Define agent roles and permission boundaries', 'Use checkpoints between workflow stages', 'Add timeouts and failure recovery', 'Document the coordination protocol'],
+    testing: ['Test each agent in isolation', 'Test handoffs and conflicting outputs', 'Run the complete workflow end to end'],
+    deployment: ['Document runtime requirements', 'Add cost and execution limits', 'Monitor agent coordination and failures'],
+  },
+  {
+    id: 'ai-powered-mern-application',
+    title: 'AI-powered MERN application',
+    description: 'A MERN application enhanced with AI-assisted search, explanations, and a conversational assistant.',
+    learningObjectives: ['Integrate an LLM into an existing MERN app', 'Design retrieval and chat workflows', 'Maintain security and performance in production'],
+    architecture: 'React frontend, Express API, MongoDB data model, vector or document retrieval, and a server-side AI service layer.',
+    features: ['Provide AI-assisted semantic search', 'Answer questions from application data', 'Preserve existing MERN workflows', 'Handle loading, empty, and error states'],
+    implementation: ['Separate AI services from core business logic', 'Validate all user and retrieval input', 'Add pagination and query limits', 'Document architecture decisions'],
+    testing: ['Test existing MERN regression suites', 'Test retrieval quality and chat errors', 'Verify authorization on AI endpoints'],
+    deployment: ['Configure production environment variables', 'Run a production build and security audit', 'Monitor latency, cost, and errors'],
+  },
+  {
+    id: 'production-ai-full-stack-application',
+    title: 'Production-ready AI-assisted full-stack application',
+    description: 'A production-hardened full-stack application built with AI assistance, automated tests, security controls, and CI/CD.',
+    learningObjectives: ['Take an AI-assisted project to production', 'Apply security and testing checklists', 'Automate deployment and monitoring'],
+    architecture: 'A modular full-stack application with CI-tested API and UI layers, managed database migrations, secret management, and observable deployment.',
+    features: ['Deliver the complete core user workflow', 'Enforce authentication and authorization', 'Pass automated tests in CI', 'Support monitored deployments and rollbacks'],
+    implementation: ['Complete architecture and security reviews', 'Remove secrets and unsafe configuration', 'Document setup, operations, and ownership', 'Refactor remaining structural issues'],
+    testing: ['Pass unit, integration, API, and end-to-end tests', 'Complete an AI-assisted security review', 'Verify regression tests in CI'],
+    deployment: ['Configure CI/CD and environment secrets', 'Run database migrations safely', 'Verify health checks, logs, and rollback steps'],
+  },
+];
